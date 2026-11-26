@@ -1,0 +1,19 @@
+# 建议先按 docs/02-环境安装.md 安装对应版本的 PaddlePaddle，再装本文件。
+# CPU 示例（国内镜像可自行替换）：
+#   python -m pip install paddlepaddle==3.0.0 -i https://www.paddlepaddle.org.cn/packages/stable/cpu/
+#
+# GPU 请到官网选择与本机 CUDA 匹配的命令：
+#   https://www.paddlepaddle.org.cn/install/quick
+
+# 推荐稳定组合（CPU / 新手）：paddle 2.6.x + paddlenlp 2.6.x
+# paddle 3.0 会导出 inference.json，而 paddlenlp 2.6 仍找 .pdmodel，会报错
+paddlenlp>=2.6.1,<2.7.0
+paddlepaddle>=2.6.0,<2.7.0
+# 与 paddlenlp 2.6.x 配套的版本锁（过新会 ImportError）
+huggingface_hub>=0.23.0,<0.24.0
+datasets>=2.14.0,<3.0.0
+prettytable>=3.0.0
+tqdm>=4.64.0
+
+
+

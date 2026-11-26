@@ -1,0 +1,9 @@
+{
+  "name": "expense",
+  "version": "v1",
+  "task": "entity",
+  "description": "差旅/交通报销短文本信息抽取",
+  "schema": ["时间", "出发地", "目的地", "费用"],
+  "required_fields": ["出发地", "目的地", "费用"],
+  "prob_threshold": 0.5
+}

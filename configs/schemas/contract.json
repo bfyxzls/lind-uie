@@ -1,0 +1,11 @@
+{
+  "name": "contract",
+  "version": "v1",
+  "task": "relation",
+  "description": "合同关键信息抽取（主体为合同名称）",
+  "schema": {
+    "合同名称": ["甲方", "乙方", "签署日期", "合同金额", "履约期限"]
+  },
+  "required_fields": ["甲方", "乙方", "合同金额"],
+  "prob_threshold": 0.5
+}

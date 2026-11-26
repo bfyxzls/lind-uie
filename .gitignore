@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# UIE / Paddle
+checkpoint/
+checkpoints/
+output/
+*.pdparams
+*.pdopt
+*.pdmodel
+inference/
+
+# Data artifacts (keep samples & templates)
+data/train.txt
+data/dev.txt
+data/test.txt
+data/annotated/*.json
+data/annotated/*.jsonl
+!data/annotated/.gitkeep
+!data/annotated/README.md
+
+# OS
+Thumbs.db
+.DS_Store
