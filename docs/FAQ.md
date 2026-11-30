@@ -1,6 +1,41 @@
 # FAQ
 
+## 先看这张图：报错时怎么查
+
+```mermaid
+flowchart TD
+  A[出问题了] --> B{哪一类?}
+  B -->|装不上 / SSL| C[Q0.1 / Q1.2<br/>镜像与 trusted-host]
+  B -->|import 失败| D[Q1 / Q1.1<br/>依赖版本锁]
+  B -->|找不到 pdmodel| E[Q2.1<br/>降到 paddle 2.6.x]
+  B -->|模型下不来| F[Q2<br/>download_uie_model.py]
+  B -->|doccano 导入卡住| G[Q0<br/>再开 doccano task]
+  B -->|抽取效果差| H[回 03/04/05<br/>Schema→零样本→标注]
+```
+
 ## 安装与运行
+
+### Q0. doccano 上传后一直 `{"ready":false,"result":null,"error":null}`
+
+导入/导出是异步任务。请**另开一个终端**，激活同一虚拟环境后执行：
+
+```powershell
+doccano task
+```
+
+保持该窗口不关，再回到网页重新 Import。  
+同时确认上传类型选 **TextLine**，txt 为 UTF-8、一行一条。
+
+### Q0.1 `doccano init` 报 `marshmallow` 没有 `__version_info__`
+
+`marshmallow 4.x` 与 `doccano==1.6.2` 不兼容。执行：
+
+```powershell
+pip install "marshmallow>=3.13,<4"
+doccano init
+```
+
+更稳妥：单独建 `.venv-doccano` 安装 doccano，不要和 UIE 的 `.venv` 混用。见 [02-环境安装.md](02-环境安装.md) 第 8 节。
 
 ### Q1. `ModuleNotFoundError: No module named 'paddlenlp'`
 

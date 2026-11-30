@@ -22,6 +22,29 @@
 
 你不需要先懂「预训练 / 反向传播」。先把下面这条业务流水线跑通即可。
 
+### 整条链路长什么样？（先看图）
+
+```mermaid
+flowchart TD
+  A[① 搞清概念<br/>Schema / 零样本 / 微调] --> B[② 安装环境<br/>Python + 飞桨 + PaddleNLP]
+  B --> C[③ 定义 Schema<br/>要抽哪些字段]
+  C --> D[④ 零样本试抽<br/>不训练先看效果]
+  D --> E{效果够用?}
+  E -->|够用| H[⑦ 封装服务上线]
+  E -->|不够| F[⑤ 按规范标注数据]
+  F --> G[⑥ 微调模型 + 评估]
+  G --> E
+  H --> I[⑧ 抽检与持续迭代]
+
+  style A fill:#e8f4ff
+  style D fill:#fff4e0
+  style F fill:#ffe8e8
+  style H fill:#e8ffe8
+```
+
+**新手口诀：** 先安装 → 先定字段 → 先零样本 → 不够再标注微调 → 最后才接业务系统。  
+更细的分步图见各篇文档开头的「先看这张图」，或总览：[docs/00-总览图解.md](docs/00-总览图解.md)。
+
 ---
 
 ## PaddlePaddle 和 PaddleNLP 是什么？
@@ -83,6 +106,7 @@ ie = Taskflow("information_extraction", schema=["时间", "费用"])
 
 | 顺序 | 文档 | 你要完成的事 |
 | --- | --- | --- |
+| 0 | [00-总览图解](docs/00-总览图解.md) | 先看全局流程图，建立先后顺序 |
 | 1 | [01-概念入门](docs/01-概念入门.md) | 搞清 Schema、零样本、微调分别是什么 |
 | 2 | [02-环境安装](docs/02-环境安装.md) | 装好 Python + PaddlePaddle + PaddleNLP |
 | 3 | [03-定义Schema](docs/03-定义Schema.md) | 为自己的业务写出第一版字段表 |
